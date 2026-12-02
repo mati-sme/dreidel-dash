@@ -1,0 +1,11 @@
+import { launch, ipad, sleep, URL } from './lib.mjs';
+const b = await launch(); const p = await ipad(b);
+await p.goto(URL); await sleep(2500);
+const sw = await p.evaluate(async () => { const r = await navigator.serviceWorker.ready; const ks = await caches.keys(); const c = await caches.open(ks[0]); return { scope: r.scope, cached: (await c.keys()).length }; });
+console.log('sw', sw);
+await p.context().setOffline(true); await p.reload(); await sleep(1000);
+await p.evaluate(() => localStorage.setItem('dd.help', '1'));
+await p.tap('#m-solo'); await sleep(3700);
+console.log('offline solo phase:', await p.evaluate(() => window.__dd.game && window.__dd.game.phase), 'errs', p.errs.filter(e=>!/Failed to load/.test(e)));
+console.log('manifest', await p.evaluate(() => document.querySelector('link[rel=manifest]').href), 'apple icon', await p.evaluate(() => document.querySelector('link[rel=apple-touch-icon]').href));
+await b.close();
