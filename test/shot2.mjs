@@ -1,0 +1,13 @@
+import { launch, ipad, sleep, URL } from './lib.mjs';
+const b = await launch(); const p = await ipad(b);
+await p.goto(URL); await sleep(600); await p.evaluate(() => localStorage.setItem('dd.help', '1'));
+await p.screenshot({ path: '/tmp/s-help.png' });
+await p.tap('#m-duo'); await sleep(3700);
+await p.evaluate(() => { const g = window.__dd.game; g.hzT = 99; g.hz = [{ id: 1, x: 300, y: 300, age: 0.9, letter: 0 }, { id: 2, x: 700, y: 450, age: 1.45, letter: 1 }, { id: 3, x: 500, y: 600, age: 1.75, letter: 2 }]; g.players[0].x = 200; g.players[1].x = 800; });
+await sleep(60); await p.screenshot({ path: '/tmp/s-hz.png' });
+await sleep(1200);
+await p.evaluate(() => { const g = window.__dd.game; g.finish('time'); }); await sleep(1800);
+await p.screenshot({ path: '/tmp/s-result.png' });
+await p.tap('#r-menu'); await p.tap('#m-online'); await p.tap('#o-host'); await sleep(2200); await p.screenshot({ path: '/tmp/s-lobby.png' });
+await p.tap('#l-cancel'); await p.tap('#m-online'); await p.tap('#o-join'); await p.tap('#j-pad button[data-k="4"]'); await p.tap('#j-pad button[data-k="7"]');  await p.screenshot({ path: '/tmp/s-join.png' });
+console.log(p.errs); await b.close();

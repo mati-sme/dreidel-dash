@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סביבון זהב</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="סביבון זהב">
+<meta name="theme-color" content="#0a1d55">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="hud" class="hide" dir="ltr">
+  <div class="sc s0"><small>כחול</small><b id="sc0">0</b></div>
+  <div class="mid">
+    <div id="time">45</div>
+    <div id="slots"></div>
+    <div id="sets"></div>
+  </div>
+  <div class="sc s1"><small>זהב</small><b id="sc1">0</b></div>
+  <button id="quit" class="tiny" aria-label="תפריט">☰</button>
+</div>
+<div id="big" class="hide"></div>
+<div id="banner" class="hide"></div>
+
+<section id="menu" class="scr">
+  <div class="card">
+    <div class="logo" id="logo"></div>
+    <h1>סביבון זהב</h1>
+    <p class="tag">אוספים את כל 7 הדברים של חנוכה<br>ושומרים מהסביבונים הנופלים!</p>
+    <button class="btn b-blue" id="m-solo">שחקן אחד</button>
+    <button class="btn b-gold" id="m-duo">שניים על מסך אחד</button>
+    <button class="btn b-white" id="m-online">שני אייפדים</button>
+    <div class="row"><button class="link" id="m-help">איך משחקים?</button><button class="link" id="m-sound">צליל: פועל</button></div>
+  </div>
+</section>
+
+<section id="help" class="scr hide">
+  <div class="card">
+    <h2>איך משחקים?</h2>
+    <ol class="how">
+      <li><span class="n">1</span>גוררים אצבע בכל מקום במסך כדי לזוז.</li>
+      <li><span class="n">2</span>אוספים את 7 הדברים של חנוכה. חנוכייה שלמה נותנת 5 נקודות!</li>
+      <li><span class="n">3</span>עיגול אדום = סביבון עומד ליפול. זזים מהר!</li>
+    </ol>
+    <div id="legend"></div>
+    <button class="btn b-gold" id="h-go">יאללה!</button>
+  </div>
+</section>
+
+<section id="online" class="scr hide">
+  <div class="card">
+    <h2>שני אייפדים</h2>
+    <p class="tag">שני האייפדים צריכים אינטרנט.</p>
+    <button class="btn b-blue" id="o-host">פותחים חדר</button>
+    <button class="btn b-gold" id="o-join">מצטרפים לחדר</button>
+    <button class="link" id="o-back">חזרה</button>
+  </div>
+</section>
+
+<section id="lobby" class="scr hide">
+  <div class="card">
+    <h2>הקוד של החדר</h2>
+    <div class="code" id="l-code" dir="ltr">----</div>
+    <p class="tag" id="l-help">באייפד השני: "שני אייפדים" ← "מצטרפים לחדר" ← מקלידים את הקוד.</p>
+    <p class="status" id="l-status">מחכים לחבר...</p>
+    <button class="btn b-white sm" id="l-share">שלחו קישור</button>
+    <button class="btn b-gold" id="l-start" disabled>התחילו!</button>
+    <button class="link" id="l-cancel">ביטול</button>
+  </div>
+</section>
+
+<section id="join" class="scr hide">
+  <div class="card">
+    <h2>מקלידים את הקוד</h2>
+    <div class="code" id="j-code" dir="ltr"><i></i><i></i><i></i><i></i></div>
+    <p class="status" id="j-status">&nbsp;</p>
+    <div class="pad" dir="ltr" id="j-pad"></div>
+    <button class="link" id="j-cancel">ביטול</button>
+  </div>
+</section>
+
+<section id="result" class="scr hide">
+  <div class="card">
+    <h2 id="r-title">נגמר הזמן!</h2>
+    <div id="r-body"></div>
+    <button class="btn b-gold" id="r-again">עוד פעם</button>
+    <button class="link" id="r-menu">תפריט</button>
+  </div>
+</section>
+
+<section id="lost" class="scr hide">
+  <div class="card">
+    <h2>החיבור נותק</h2>
+    <p class="tag" id="x-msg">נסו שוב מהתפריט.</p>
+    <button class="btn b-blue" id="x-menu">לתפריט</button>
+  </div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/net.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
